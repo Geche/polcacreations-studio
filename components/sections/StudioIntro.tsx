@@ -15,7 +15,10 @@ export default function StudioIntro() {
   return (
     <Section aria-label="About the studio">
       <Container>
-        <div ref={ref} className={`reveal ${inView ? "is-visible" : ""} grid gap-12 lg:grid-cols-2 lg:items-center`}>
+        <div
+          ref={ref}
+          className={`reveal ${inView ? "is-visible" : ""} grid gap-12 lg:grid-cols-2 lg:items-center`}
+        >
           <div className="space-y-6">
             <span className="text-h6 uppercase tracking-wider text-gold-500">The studio</span>
             <h2 className="text-h3 font-semibold lg:text-h2">

@@ -7,10 +7,7 @@ import "@testing-library/jest-dom/vitest";
 // copy-list. We replace it with a minimal, spec-compliant implementation so
 // that tests that rely on localStorage work in jsdom.
 (function patchNodeStorage() {
-  if (
-    typeof localStorage !== "undefined" &&
-    typeof localStorage.getItem !== "function"
-  ) {
+  if (typeof localStorage !== "undefined" && typeof localStorage.getItem !== "function") {
     const store = new Map<string, string>();
     const impl = {
       get length() {

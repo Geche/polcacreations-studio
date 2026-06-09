@@ -7,7 +7,10 @@ export default function ContactCTA() {
     <Section aria-label="Contact call to action" className="text-center">
       <Container>
         <div className="mx-auto max-w-3xl space-y-8">
-          <h2 className="font-bold" style={{ fontSize: "clamp(40px, 6vw, 75px)", lineHeight: 1.05 }}>
+          <h2
+            className="font-bold"
+            style={{ fontSize: "clamp(40px, 6vw, 75px)", lineHeight: 1.05 }}
+          >
             Have a product worth getting right?
           </h2>
           <p className="text-primary text-muted-theme">

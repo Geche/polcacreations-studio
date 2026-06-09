@@ -4,3 +4,7 @@ template-source/
 public/
 pnpm-lock.yaml
 *.tsbuildinfo
+# Authored prose/docs — don't let the code formatter rewrite them
+*.md
+.idea/
+.remember/

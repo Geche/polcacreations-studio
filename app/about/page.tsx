@@ -16,7 +16,10 @@ export default function AboutPage() {
         <Container>
           <div className="max-w-3xl space-y-6">
             <p className="text-h6 uppercase tracking-wider text-gold-500">About</p>
-            <h1 className="font-bold" style={{ fontSize: "clamp(40px, 7vw, 75px)", lineHeight: 1.05 }}>
+            <h1
+              className="font-bold"
+              style={{ fontSize: "clamp(40px, 7vw, 75px)", lineHeight: 1.05 }}
+            >
               I&apos;m Lawrence — a designer who likes the hard, regulated problems.
             </h1>
             <p className="text-primary text-muted-theme">

@@ -8,7 +8,7 @@
  */
 @theme {
   /* Brand colors */
-  --color-aubergine-50:  #f3eaf9;
+  --color-aubergine-50: #f3eaf9;
   --color-aubergine-100: #dcc4ec;
   --color-aubergine-200: #b888d9;
   --color-aubergine-300: #944dc6;
@@ -16,45 +16,45 @@
   --color-aubergine-500: #4a1591;
   --color-aubergine-600: #37106c;
   --color-aubergine-700: #2d0b56;
-  --color-aubergine-800: #24083f;  /* DEFAULT — brand dark color */
+  --color-aubergine-800: #24083f; /* DEFAULT — brand dark color */
   --color-aubergine-900: #1a0530;
   --color-aubergine-950: #10031c;
 
-  --color-gold-50:  #fbf6e6;
+  --color-gold-50: #fbf6e6;
   --color-gold-100: #f4e8c0;
   --color-gold-200: #ead296;
   --color-gold-300: #dcbb68;
   --color-gold-400: #cfa84e;
-  --color-gold-500: #c8a84b;  /* DEFAULT — brand accent */
+  --color-gold-500: #c8a84b; /* DEFAULT — brand accent */
   --color-gold-600: #b3933e;
-  --color-gold-700: #9b7e35;  /* gradient companion */
+  --color-gold-700: #9b7e35; /* gradient companion */
   --color-gold-800: #7c632a;
   --color-gold-900: #5e4a20;
 
   /* Type scale (from template) */
-  --text-display:       100px;
+  --text-display: 100px;
   --text-display--line-height: 130px;
-  --text-display-alt:   75px;
+  --text-display-alt: 75px;
   --text-display-alt--line-height: 85px;
-  --text-h2:            55px;
+  --text-h2: 55px;
   --text-h2--line-height: 70px;
-  --text-h3:            40px;
+  --text-h3: 40px;
   --text-h3--line-height: 50px;
-  --text-h4:            24px;
+  --text-h4: 24px;
   --text-h4--line-height: 34px;
-  --text-h5:            20px;
+  --text-h5: 20px;
   --text-h5--line-height: 30px;
-  --text-h6:            16px;
+  --text-h6: 16px;
   --text-h6--line-height: 24px;
-  --text-primary:       20px;  /* lead paragraph */
+  --text-primary: 20px; /* lead paragraph */
   --text-primary--line-height: 30px;
-  --text-secondary:     28px;  /* pull-quote */
+  --text-secondary: 28px; /* pull-quote */
   --text-secondary--line-height: 38px;
-  --text-body:          16px;
+  --text-body: 16px;
   --text-body--line-height: 30px;
-  --text-link:          16px;  /* links, buttons */
+  --text-link: 16px; /* links, buttons */
   --text-link--line-height: 18px;
-  --text-tertiary:      14px;  /* small text, metadata */
+  --text-tertiary: 14px; /* small text, metadata */
   --text-tertiary--line-height: 24px;
 
   /* Other */
@@ -100,7 +100,9 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 30px;
-  transition: background-color 300ms ease, color 300ms ease;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
 }
 
 /* The gold gradient utility used on button hover fills */
@@ -112,7 +114,9 @@ body {
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 600ms ease, transform 600ms ease;
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease;
   will-change: opacity, transform;
 }
 .reveal.is-visible {

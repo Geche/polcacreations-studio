@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Reference-only / non-source directories — not part of the app:
+    "template-source/**",
+    ".remember/**",
+    ".idea/**",
   ]),
 ]);
 

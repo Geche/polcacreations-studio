@@ -6,9 +6,7 @@ export default function Hero() {
     <section className="relative flex min-h-[88vh] items-center pt-24 pb-16 lg:pt-32">
       <Container>
         <div className="max-w-4xl space-y-8">
-          <p className="text-h6 uppercase tracking-[0.2em] text-gold-500">
-            Polca Creations Studio
-          </p>
+          <p className="text-h6 uppercase tracking-[0.2em] text-gold-500">Polca Creations Studio</p>
           <h1
             className="font-bold tracking-tight"
             style={{ fontSize: "clamp(48px, 8vw, 100px)", lineHeight: 1.05 }}

@@ -25,8 +25,7 @@ const sizes: Record<Size, string> = {
 
 const variants: Record<Variant, string> = {
   primary: "btn-fill btn-primary border border-gold-500 text-gold-500 hover:text-aubergine-800",
-  secondary:
-    "btn-fill btn-secondary border border-gold-700 text-fg hover:text-aubergine-800",
+  secondary: "btn-fill btn-secondary border border-gold-700 text-fg hover:text-aubergine-800",
   ghost: "btn-ghost text-gold-500 underline-offset-8 hover:underline",
 };
 

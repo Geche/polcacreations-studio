@@ -15,7 +15,10 @@ export default function ContactPage() {
       <Container>
         <div className="max-w-2xl space-y-8">
           <p className="text-h6 uppercase tracking-wider text-gold-500">Contact</p>
-          <h1 className="font-bold" style={{ fontSize: "clamp(40px, 7vw, 75px)", lineHeight: 1.05 }}>
+          <h1
+            className="font-bold"
+            style={{ fontSize: "clamp(40px, 7vw, 75px)", lineHeight: 1.05 }}
+          >
             Let&apos;s talk about your product.
           </h1>
           <p className="text-primary text-muted-theme">
@@ -26,14 +29,22 @@ export default function ContactPage() {
             <Button href={`mailto:${site.email}`} variant="primary" size="lg">
               Email {site.owner.split(" ")[0]}
             </Button>
-            <a href={`mailto:${site.email}`} className="text-link text-muted-theme hover:text-accent">
+            <a
+              href={`mailto:${site.email}`}
+              className="text-link text-muted-theme hover:text-accent"
+            >
               {site.email}
             </a>
           </div>
           <ul className="space-y-2 border-t border-border-theme pt-8 text-muted-theme">
             {site.socials.map((s) => (
               <li key={s.href}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-accent"
+                >
                   {s.label}
                 </a>
               </li>

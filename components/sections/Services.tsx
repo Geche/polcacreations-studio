@@ -3,7 +3,11 @@ import Section from "@/components/ui/Section";
 import Button from "@/components/ui/Button";
 
 const services = [
-  { n: "01", title: "Product Design", body: "End-to-end flows for fintech and regulated products." },
+  {
+    n: "01",
+    title: "Product Design",
+    body: "End-to-end flows for fintech and regulated products.",
+  },
   { n: "02", title: "Design Systems", body: "Tokens, components, and governance that scale." },
   { n: "03", title: "UX Research", body: "Field-grounded research for East African users." },
 ];
@@ -16,9 +20,7 @@ export default function Services() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-3">
             <div className="space-y-6 lg:col-span-1">
-              <span className="text-h6 uppercase tracking-wider text-muted-theme">
-                What I do
-              </span>
+              <span className="text-h6 uppercase tracking-wider text-muted-theme">What I do</span>
               <h2 className="text-h3 font-semibold lg:text-h2">Three ways I help teams ship.</h2>
               <Button href="/about" variant="secondary" size="sm">
                 More about me
