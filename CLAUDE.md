@@ -4,7 +4,7 @@ A creative studio site showcasing UX, UI, and product design work. Long-form cas
 
 ## Owner
 
-Lawrence Wachira. Senior UX/UI Designer at Equity Bank Kenya, based in Nairobi.
+Lawrence Chege. Senior UX/UI Designer at Equity Bank Kenya, based in Nairobi.
 
 ## Status
 
@@ -19,6 +19,7 @@ The visual baseline is an HTML/SCSS template at `/template-source/polcacreations
 Colors come from the brand logo SVGs in `/public/brand/`. The template's original orange-on-black palette is not used — the brand is **aubergine and gold**. Typography is borrowed from the template because it has a solid scale and the brand has no published type system.
 
 **Colors** (dark theme by default — the brand's "dark" is aubergine, not pure black):
+
 - Primary brand dark: `#24083f` (aubergine) — used as dark-theme bg AND as dark text on light
 - Primary accent: `#c8a84b` (gold) — for CTAs, headings, hover states, the logomark
 - Secondary accent: `#9b7e35` (dark gold) — gradient companion and strong borders
@@ -27,6 +28,7 @@ Colors come from the brand logo SVGs in `/public/brand/`. The template's origina
 - Light theme bg: `#ffffff`; light theme text: `#24083f` (aubergine, not pure black)
 
 **Typography**: Inter (via `next/font/google`), weights 400/500/600/700. Display sizes intentionally large:
+
 - H1: 100px / 130px (desktop only — use `display-fluid` clamp on real headings)
 - H2: 55px / 70px · H3: 40px / 50px · H4: 24px / 34px · H5: 20px / 30px · H6: 16px / 24px
 - Body: 16px / 30px weight 400 · Links/buttons: 16px / 18px weight 500
@@ -34,12 +36,13 @@ Colors come from the brand logo SVGs in `/public/brand/`. The template's origina
 **Buttons**: pill-shaped (50px radius), 16px/32px padding, weight 700, UPPERCASE, 1px border. Hover fills with gold gradient slide animation left-to-right.
 
 **Contrast story** (all WCAG 2.1 ratios computed):
+
 - White on aubergine: 17.77:1 (AAA) ✓
 - Gold on aubergine: 7.75:1 (AAA) ✓
 - Aubergine on white: 17.77:1 (AAA) ✓
 - Gold on white: 2.29:1 — FAILS even AA Large. Never use gold for text on light theme; gold is for CTAs (with aubergine fill), accents, and hover states only on light
 
-See `@.claude/rules/design-tokens.md` for the full reference and `tailwind.config.ts` for the encoded version. Logo SVGs are in `/public/brand/`.
+See `@.claude/rules/design-tokens.md` for the full reference and the `@theme` block in `app/globals.css` for the encoded version (this project uses Tailwind v4, which declares tokens in CSS — there is no `tailwind.config.ts`). Logo SVGs are in `/public/brand/`.
 
 ## Stack
 
@@ -54,15 +57,15 @@ See `@.claude/rules/design-tokens.md` for the full reference and `tailwind.confi
 
 Mapped from the template's pages, with the agency-template cuts noted:
 
-| Route | Maps from template | Notes |
-|---|---|---|
-| `/` | `index.html` (dark) | Sections: banner, agency, portfolio, offer, testimonial, blog, next-page, footer |
-| `/work` | `our-projects.html` | Project index with filter |
-| `/work/[slug]` | `project-single.html` | Individual case study |
-| `/writing` | `blog.html` | Notes and essays |
-| `/writing/[slug]` | `blog-single.html` | Individual post |
-| `/about` | `about-us.html` + `our-story.html` | Merge into one page |
-| `/contact` | `contact-us.html` | Form + direct email |
+| Route             | Maps from template                 | Notes                                                                            |
+| ----------------- | ---------------------------------- | -------------------------------------------------------------------------------- |
+| `/`               | `index.html` (dark)                | Sections: banner, agency, portfolio, offer, testimonial, blog, next-page, footer |
+| `/work`           | `our-projects.html`                | Project index with filter                                                        |
+| `/work/[slug]`    | `project-single.html`              | Individual case study                                                            |
+| `/writing`        | `blog.html`                        | Notes and essays                                                                 |
+| `/writing/[slug]` | `blog-single.html`                 | Individual post                                                                  |
+| `/about`          | `about-us.html` + `our-story.html` | Merge into one page                                                              |
+| `/contact`        | `contact-us.html`                  | Form + direct email                                                              |
 
 **Cut from template**: `our-teams.html`, `team-single.html` (you're solo), `service-single.html` (services live on /about, not a separate detail tree), `client-feedback.html` (testimonials live on home/about), `faq.html` (overkill for a portfolio), the four other home variants and all `-light` versions of pages (the toggle is a runtime concern, not a separate route).
 
@@ -142,7 +145,7 @@ At user level (`~/.claude/`):
 2. Trigger `spec-before-code`. Approve the spec section by section. Commit `PROJECT_SPEC.md`
 3. Read `/template-source/polcacreations/index.html` end to end — that's the homepage you're porting structurally (but not coloring)
 4. Compare the route table above to your spec and confirm cuts
-5. Verify `tailwind.config.ts` matches `@.claude/rules/design-tokens.md`. Both encode the aubergine/gold brand, not the template's orange/black
+5. Verify the `@theme` block in `app/globals.css` matches `@.claude/rules/design-tokens.md`. Both encode the aubergine/gold brand, not the template's orange/black (Tailwind v4 — tokens live in CSS, not a `tailwind.config.ts`)
 6. Scaffold the Next.js project with `output: 'standalone'`. Load Inter via `next/font/google`
 7. Set up `<html data-theme="dark">` as the default. The theme toggle is a v1 feature
 8. Stop. Hand control back. Do not build pages until the spec, tokens, and brand assets are wired
