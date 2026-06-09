@@ -26,15 +26,14 @@ export default function StudioIntro() {
               KYC, payments, and design systems — the unglamorous flows where trust is won or lost.
             </p>
           </div>
-          <dl className="grid grid-cols-3 gap-6 border-t border-border-theme pt-8">
+          <ul className="grid grid-cols-3 gap-6 border-t border-border-theme pt-8">
             {stats.map((s) => (
-              <div key={s.label} className="space-y-2">
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="text-h3 font-bold text-gold-500">{s.value}</dd>
+              <li key={s.label} className="space-y-2">
+                <p className="text-h3 font-bold text-gold-500">{s.value}</p>
                 <p className="text-tertiary text-muted-theme">{s.label}</p>
-              </div>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </Container>
     </Section>
