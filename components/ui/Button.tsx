@@ -42,8 +42,7 @@ export default function Button({
   const classes = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
 
   if (href) {
-    const external = /^https?:\/\//.test(href);
-    if (external) {
+    if (/^https?:\/\//.test(href)) {
       return (
         <a
           href={href}
@@ -52,6 +51,15 @@ export default function Button({
           className={classes}
           aria-label={ariaLabel}
         >
+          {children}
+        </a>
+      );
+    }
+    // Protocol links (mailto:, tel:) must be a plain anchor — never routed
+    // through next/link, and never target="_blank".
+    if (/^(mailto:|tel:)/.test(href)) {
+      return (
+        <a href={href} className={classes} aria-label={ariaLabel}>
           {children}
         </a>
       );

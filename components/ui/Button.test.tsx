@@ -17,6 +17,13 @@ describe("Button", () => {
     expect(el).toHaveAttribute("rel", expect.stringContaining("noopener"));
   });
 
+  it("renders a plain anchor for mailto without target=_blank", () => {
+    render(<Button href="mailto:hi@example.com">Email</Button>);
+    const el = screen.getByRole("link", { name: "Email" });
+    expect(el).toHaveAttribute("href", "mailto:hi@example.com");
+    expect(el).not.toHaveAttribute("target");
+  });
+
   it("renders a button and fires onClick when no href", async () => {
     const onClick = vi.fn();
     render(<Button onClick={onClick}>Go</Button>);
