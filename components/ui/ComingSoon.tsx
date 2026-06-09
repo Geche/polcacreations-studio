@@ -9,7 +9,7 @@ export default function ComingSoon({ eyebrow, title, body }: Props) {
     <section className="flex min-h-[70vh] items-center py-24">
       <Container>
         <div className="max-w-2xl space-y-6">
-          <p className="text-h6 uppercase tracking-wider text-gold-500">{eyebrow}</p>
+          <p className="text-h6 uppercase tracking-wider text-accent-text">{eyebrow}</p>
           <h1 className="text-h2 font-bold">{title}</h1>
           <p className="text-primary text-muted-theme">{body}</p>
           <Button href="/contact" variant="ghost">

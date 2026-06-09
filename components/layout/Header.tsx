@@ -40,6 +40,12 @@ export default function Header() {
   useEffect(() => {
     if (!menuOpen) return;
     panelRef.current?.focus();
+    // Keep keyboard focus inside the overlay by marking the rest of the page
+    // inert while it's open, so Tab can't reach content hidden behind it.
+    const main = document.getElementById("main");
+    const footer = document.querySelector("footer");
+    main?.setAttribute("inert", "");
+    footer?.setAttribute("inert", "");
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setMenuOpen(false);
@@ -47,7 +53,11 @@ export default function Header() {
       }
     }
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      main?.removeAttribute("inert");
+      footer?.removeAttribute("inert");
+    };
   }, [menuOpen]);
 
   return (

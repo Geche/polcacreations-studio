@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-border-theme bg-aubergine-950 py-16 text-fg">
+    <footer className="border-t border-white/15 bg-aubergine-950 py-16 text-white">
       <Container>
         <div className="grid gap-12 lg:grid-cols-3">
           <div className="space-y-6">
@@ -17,7 +17,7 @@ export default function Footer() {
               height={48}
               className="h-12 w-auto"
             />
-            <p className="max-w-xs text-muted-theme">{site.description}</p>
+            <p className="max-w-xs text-white/70">{site.description}</p>
           </div>
 
           <nav aria-label="Footer" className="space-y-3">
@@ -55,7 +55,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-12 border-t border-border-theme pt-6 text-tertiary text-muted-theme">
+        <p className="mt-12 border-t border-white/15 pt-6 text-tertiary text-white/70">
           © {year} {site.name}. All rights reserved.
         </p>
       </Container>

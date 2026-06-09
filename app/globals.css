@@ -71,6 +71,7 @@
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
   --color-border-theme: var(--border);
   --color-muted-theme: var(--muted);
 }
@@ -81,6 +82,9 @@
   --bg: var(--color-aubergine-800);
   --fg: #ffffff;
   --accent: var(--color-gold-500);
+  /* Accent color safe for TEXT/borders on the current bg. Gold reads AAA on
+     aubergine but FAILS on white (2.29:1), so on light it becomes aubergine. */
+  --accent-text: var(--color-gold-500);
   --border: rgba(200, 168, 75, 0.2);
   --muted: rgba(255, 255, 255, 0.65);
 }
@@ -89,6 +93,7 @@
   --bg: #ffffff;
   --fg: var(--color-aubergine-800);
   --accent: var(--color-gold-500);
+  --accent-text: var(--color-aubergine-800);
   --border: #e8e0d0;
   --muted: #5a4a30;
 }

@@ -14,7 +14,7 @@ export default function ContactPage() {
     <Section aria-label="Contact" className="pt-32">
       <Container>
         <div className="max-w-2xl space-y-8">
-          <p className="text-h6 uppercase tracking-wider text-gold-500">Contact</p>
+          <p className="text-h6 uppercase tracking-wider text-accent-text">Contact</p>
           <h1
             className="font-bold"
             style={{ fontSize: "clamp(40px, 7vw, 75px)", lineHeight: 1.05 }}

@@ -20,7 +20,7 @@ export default function StudioIntro() {
           className={`reveal ${inView ? "is-visible" : ""} grid gap-12 lg:grid-cols-2 lg:items-center`}
         >
           <div className="space-y-6">
-            <span className="text-h6 uppercase tracking-wider text-gold-500">The studio</span>
+            <span className="text-h6 uppercase tracking-wider text-accent-text">The studio</span>
             <h2 className="text-h3 font-semibold lg:text-h2">
               Research-led design for products that move money.
             </h2>
@@ -32,7 +32,7 @@ export default function StudioIntro() {
           <ul className="grid grid-cols-3 gap-6 border-t border-border-theme pt-8">
             {stats.map((s) => (
               <li key={s.label} className="space-y-2">
-                <p className="text-h3 font-bold text-gold-500">{s.value}</p>
+                <p className="text-h3 font-bold text-accent-text">{s.value}</p>
                 <p className="text-tertiary text-muted-theme">{s.label}</p>
               </li>
             ))}

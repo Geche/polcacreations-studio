@@ -32,7 +32,7 @@ export default function Services() {
                   key={s.n}
                   className="flex gap-6 border-t border-border-theme py-8 last:border-b"
                 >
-                  <span className="text-h5 font-bold text-gold-700">{s.n}</span>
+                  <span className="text-h5 font-bold text-accent-text">{s.n}</span>
                   <div className="space-y-2">
                     <h3 className="text-h4 font-semibold">{s.title}</h3>
                     <p className="text-muted-theme">{s.body}</p>

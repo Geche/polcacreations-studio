@@ -15,7 +15,7 @@ export default function AboutPage() {
       <Section aria-label="About" className="pt-32">
         <Container>
           <div className="max-w-3xl space-y-6">
-            <p className="text-h6 uppercase tracking-wider text-gold-500">About</p>
+            <p className="text-h6 uppercase tracking-wider text-accent-text">About</p>
             <h1
               className="font-bold"
               style={{ fontSize: "clamp(40px, 7vw, 75px)", lineHeight: 1.05 }}
