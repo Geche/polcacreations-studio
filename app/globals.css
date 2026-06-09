@@ -162,7 +162,7 @@ body {
   .btn-fill::before {
     transition: none;
   }
-  * {
+  html {
     scroll-behavior: auto !important;
   }
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, act } from "@testing-library/react";
 import { useInView } from "@/hooks/useInView";
 
 let observeCb: ((entries: Partial<IntersectionObserverEntry>[]) => void) | null = null;
@@ -41,7 +41,9 @@ describe("useInView", () => {
 
   it("becomes visible once intersecting and unobserves", () => {
     render(<Probe />);
-    observeCb!([{ isIntersecting: true }]);
+    act(() => {
+      observeCb!([{ isIntersecting: true }]);
+    });
     expect(screen.getByTestId("probe")).toHaveTextContent("visible");
     expect(unobserve).toHaveBeenCalledTimes(1);
   });
