@@ -7,7 +7,7 @@ glob: "**/*.{ts,tsx,jsx,js,css,scss,mdx}"
 
 Colors come from the brand logo files in `/public/brand/`. Typography is borrowed from the template at `/template-source/polcacreations/assets/scss/base/_typography.scss` because the brand has no published type system and the template's scale is solid.
 
-If you change a token, change `tailwind.config.ts` and this file in the same commit. Drift between them is the most common source of design regressions.
+If you change a token, change the `@theme` block in `app/globals.css` and this file in the same commit. (This project uses Tailwind v4, which declares tokens in CSS — there is no `tailwind.config.ts`.) Drift between them is the most common source of design regressions.
 
 ## Brand colors (from /public/brand/Main-Logo.svg)
 
@@ -19,7 +19,7 @@ The brand is **aubergine and gold**, not orange and black. Pure black is not use
 - `aubergine.700` — `#2d0b56` — slightly lighter, used for raised cards on dark
 - `aubergine.900` — `#1a0530` — slightly darker, used for recessed surfaces
 - `aubergine.950` — `#10031c` — deepest, footer or modal scrim
-- Full ramp 50-950 available in `tailwind.config.ts` for opacity-free alternatives
+- Full ramp 50-950 available in the `@theme` block of `app/globals.css` for opacity-free alternatives
 
 ### Gold — the accent
 
