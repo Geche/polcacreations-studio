@@ -37,6 +37,11 @@ describe("resolveInitialTheme", () => {
     mockMatchMedia(true);
     expect(resolveInitialTheme()).toBe("dark");
   });
+
+  it("defaults to dark when matchMedia is absent", () => {
+    // vi.unstubAllGlobals() in beforeEach leaves matchMedia undefined
+    expect(resolveInitialTheme()).toBe("dark");
+  });
 });
 
 describe("applyTheme", () => {

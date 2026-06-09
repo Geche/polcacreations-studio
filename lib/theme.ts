@@ -15,6 +15,8 @@ export function resolveInitialTheme(): Theme {
   return typeof matchMedia === "function" ? "light" : "dark";
 }
 
+/** Client-only. Touches `document` and `localStorage`; call only from
+ *  'use client' components or the inline no-flash script, never during SSR. */
 export function applyTheme(theme: Theme): void {
   document.documentElement.setAttribute("data-theme", theme);
   try {

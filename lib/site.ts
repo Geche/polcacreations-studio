@@ -14,6 +14,8 @@ export const site = {
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavLink[],
+  // PLACEHOLDER socials — replace with Lawrence's real profile URLs before launch.
+  // These point at platform roots so the shape is valid; do not ship as-is.
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/" },
     { label: "Instagram", href: "https://www.instagram.com/" },
