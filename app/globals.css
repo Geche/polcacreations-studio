@@ -46,6 +46,16 @@
   --text-h5--line-height: 30px;
   --text-h6:            16px;
   --text-h6--line-height: 24px;
+  --text-primary:       20px;  /* lead paragraph */
+  --text-primary--line-height: 30px;
+  --text-secondary:     28px;  /* pull-quote */
+  --text-secondary--line-height: 38px;
+  --text-body:          16px;
+  --text-body--line-height: 30px;
+  --text-link:          16px;  /* links, buttons */
+  --text-link--line-height: 18px;
+  --text-tertiary:      14px;  /* small text, metadata */
+  --text-tertiary--line-height: 24px;
 
   /* Other */
   --radius-pill: 50px;

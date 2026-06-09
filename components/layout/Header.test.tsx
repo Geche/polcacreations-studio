@@ -30,4 +30,14 @@ describe("Header", () => {
     await userEvent.click(trigger);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
   });
+
+  it("closes the open menu on Escape", async () => {
+    const user = userEvent.setup();
+    render(<Header />);
+    const trigger = screen.getByRole("button", { name: /menu/i });
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await user.keyboard("{Escape}");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
 });

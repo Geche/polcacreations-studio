@@ -13,6 +13,8 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
@@ -31,6 +33,22 @@ export default function Header() {
     return () => {
       document.body.style.overflow = "";
     };
+  }, [menuOpen]);
+
+  // Offcanvas keyboard a11y: move focus into the panel on open, close on
+  // Escape (returning focus to the trigger). The panel covers the full
+  // viewport, so without this keyboard users get stranded behind it.
+  useEffect(() => {
+    if (!menuOpen) return;
+    panelRef.current?.focus();
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        triggerRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
   return (
@@ -78,9 +96,10 @@ export default function Header() {
                 </Button>
               </div>
               <button
+                ref={triggerRef}
                 type="button"
                 className="lg:hidden"
-                aria-label="Open menu"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
                 onClick={() => setMenuOpen((o) => !o)}
@@ -95,8 +114,10 @@ export default function Header() {
       {/* Offcanvas */}
       <div
         id="mobile-menu"
+        ref={panelRef}
+        tabIndex={-1}
         hidden={!menuOpen}
-        className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-bg lg:hidden"
+        className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-bg outline-none lg:hidden"
       >
         <nav aria-label="Mobile" className="flex flex-col items-center gap-6">
           {site.nav.map((link) => (
